@@ -1,0 +1,29 @@
+name: Extract gallery images
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'forest-lawncare-gallery-images.zip'
+      - '.github/workflows/extract-gallery.yml'
+permissions:
+  contents: write
+jobs:
+  extract-gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Extract original gallery photos
+        run: |
+          mkdir -p images
+          unzip -o forest-lawncare-gallery-images.zip -d .
+          find . -maxdepth 3 -type f | sort | grep -E 'images/.*\\.(webp|jpg|jpeg|png)$' || true
+      - name: Commit extracted photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          if ! git diff --cached --quiet; then
+            git commit -m "Add original Forest Lawncare gallery photos"
+            git push
+          fi
