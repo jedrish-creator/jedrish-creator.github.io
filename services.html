@@ -64,7 +64,7 @@
     <section class="content-section" id="estimate">
       <h2>Request an Estimate</h2>
       <p>Tell us a little about your property and what kind of lawn care you need. This form opens an email addressed to Forest Lawncare LLC; it does not submit information to an online database.</p>
-      <form class="estimate-form" action="#" method="post">
+      <form class="estimate-form" id="estimate-form" action="#" method="post">
         <div class="form-grid">
           <div><label for="customer-name">Name</label><input id="customer-name" name="Name" type="text" required></div>
           <div><label for="customer-email">Email</label><input id="customer-email" name="Email" type="email" required></div>
@@ -83,6 +83,16 @@
         <textarea id="property-details" name="Project details" rows="5" placeholder="Approximate lawn size, location, or anything else we should know."></textarea>
         <button class="btn form-button" type="submit">Send Estimate Request</button>
       </form>
+      <script>
+        document.getElementById("estimate-form").addEventListener("submit", function (event) {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const fields = new FormData(form);
+          const subject = "Forest Lawncare LLC Estimate Request";
+          const body = Array.from(fields.entries()).map(([key, value]) => key + ": " + value).join("\\n");
+          window.location.href = "mailto:forestlawncare@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        });
+      </script>
       <p class="small-note">Prefer email? Contact us directly at <a href="mailto:forestlawncare@gmail.com">forestlawncare@gmail.com</a>.</p>
     </section>
   </main>
