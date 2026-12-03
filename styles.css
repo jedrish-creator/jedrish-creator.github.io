@@ -67,3 +67,6 @@ footer a { color: #e1edda; }
 .service-table tbody tr:nth-child(even) { background: #f2f6ef; }
 .feature-video { display: block; width: 100%; max-width: 760px; margin: 16px 0; border-radius: 8px; background: #1f432c; }
 @media (max-width: 700px) { .photo-gallery { grid-template-columns: 1fr; } .photo-gallery img { height: auto; max-height: 420px; object-fit: contain; } }
+
+.video-frame { max-width: 760px; margin: 16px 0; }
+.video-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 8px; background: #1f432c; }
