@@ -1,0 +1,19 @@
+name: Create final submission release
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/create-release.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create final-submission release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view final-submission --repo ${{ github.repository }} >/dev/null 2>&1; then
+            gh release create final-submission --repo ${{ github.repository }} --target main --title "Final Submission" --notes "Final CIS 300 Forest Lawncare LLC website submission."
+          fi
